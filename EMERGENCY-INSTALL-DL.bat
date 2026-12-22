@@ -8,6 +8,7 @@
 :: reverse OS ver detection order, 19045 was triggering on nt 5 in one case 10:13 11/16/2022
 :: change 11 detection to ver | findstr /i /r "10.0.22."
 :: add  --no-check-certificate 10:53 2/5/2024
+:: add 11 24H2 detection 14:09 10/2/2024
 
 
 @ECHO OFF
@@ -27,6 +28,20 @@ pause
 exit
 
 :CHECK_OS
+FOR /f "tokens=2,3 delims=[.]" %%a IN ('ver') DO SET WVer=%%a.%%b
+SET WVer=%WVer:Version =%
+ECHO %WVer%
+
+::Check Windows Version
+IF %WVer%==5.1 goto BIZ_CHECK
+IF %WVer%==6.0 goto ver_Vista_7
+IF %WVer%==6.1 goto ver_Vista_7
+IF %WVer%==6.2 goto ver_Vista_7
+IF %WVer%==6.3 goto ver_Vista_7
+IF %WVer%==10.0 goto ver_Vista_7
+goto warn_and_exit
+
+::OLD
 REM Check Windows Version
 ver | findstr /i "10\." > nul
 IF %ERRORLEVEL% EQU 0 goto ver_Vista_7
@@ -98,6 +113,8 @@ GOTO :BIZ_CHECK
 MD %SYSTEMDRIVE%\MCWinstallation
 ver | findstr /i /r "10.0.22." > nul
 IF %ERRORLEVEL% EQU 0 SET _is11="1"
+ver | findstr /i /r "10.0.26." > nul
+IF %ERRORLEVEL% EQU 0 SET _is11="1"
 ::ver | findstr /i "10.0.22000\." > nul
 ::IF %ERRORLEVEL% EQU 0 SET _is11="1"
 mcwget --no-check-certificate -N -c --read-timeout 10 -P "%SYSTEMDRIVE%\MCWinstallation" "https://inviteatech.com/install/files/BAT/RUN_THIS.bat"
@@ -138,6 +155,8 @@ EXIT
 MD %SYSTEMDRIVE%\MCWinstallation
 mcwget --no-check-certificate -N -c --read-timeout 10 -P "%SYSTEMDRIVE%\MCWinstallation" https://inviteatech.com/install/files/swb.exe
 ver | findstr /i /r "10.0.22." > nul
+IF %ERRORLEVEL% EQU 0 SET _is11="1"
+ver | findstr /i /r "10.0.26." > nul
 IF %ERRORLEVEL% EQU 0 SET _is11="1"
 mcwget --no-check-certificate -N -c --read-timeout 10 -P "%SYSTEMDRIVE%\MCWinstallation" "https://inviteatech.com/install/files/BAT/RUN_THIS.bat"
 IF DEFINED _is11 mcwget --no-check-certificate -N -c --read-timeout 10 -P "%SYSTEMDRIVE%\MCWinstallation" https://inviteatech.com/install/files/64/firefox.exe

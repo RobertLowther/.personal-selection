@@ -17,6 +17,7 @@ TITLE MBAM4 INSTALL
 :: adjust exclusions and messages, 7-8 need MSE/Def disabled, 10 needs defender enabled 07:43 4/9/2020
 :: add 20H2 warning and manual exclusion list 08:39 10/30/2020
 :: add more  --no-check-certificate 10:38 2/5/2024
+:: fix Case for several entries, matters in 11-24H2 12:54 4/11/2025
 
 @ECHO OFF
 setlocal enabledelayedexpansion
@@ -281,9 +282,9 @@ IF %WVer%==10.0 goto 10reg
 IF %_bit%==X64 "C:\MCW_Tools\SYSINTERNALS\PsExec64.exe" -accepteula -s cmd /c (^
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbam.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\assistant.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes Anti-Malware\mbampt.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes Anti-Malware\MbamPt.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMWsc.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamservice.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMService.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamtray.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\malwarebytes_assistant.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Paths" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes" /f ^
@@ -299,9 +300,9 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\
 IF %_bit%==X86 "C:\MCW_Tools\SYSINTERNALS\psexec.exe" -accepteula -s cmd /c (^
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbam.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\assistant.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbampt.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MbamPt.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMWsc.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamservice.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMService.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamtray.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\malwarebytes_assistant.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Microsoft Antimalware\Exclusions\Paths" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes" /f ^
@@ -319,9 +320,9 @@ GOTO cleanup-deleting
 IF %_bit%==X64 "C:\MCW_Tools\SYSINTERNALS\PsExec64.exe" -accepteula -s cmd /c (^
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbam.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\assistant.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbampt.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MbamPt.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMWsc.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamservice.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMService.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamtray.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\malwarebytes_assistant.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes" /f ^
@@ -337,9 +338,9 @@ reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Proce
 IF %_bit%==X86 "C:\MCW_Tools\SYSINTERNALS\psexec.exe" -accepteula -s cmd /c (^
 reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbam.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\assistant.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbampt.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MbamPt.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMWsc.exe" /f ^
-& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamservice.exe" /f ^
+& reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\MBAMService.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\mbamtray.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Processes" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes\Anti-Malware\malwarebytes_assistant.exe" /f ^
 & reg add "HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows Defender\Exclusions\Paths" /t REG_DWORD /d 0 /v "C:\Program Files\Malwarebytes" /f ^
@@ -357,9 +358,9 @@ GOTO cleanup-deleting
 
 PowerShell -command Add-MpPreference -ExclusionProcess "mbam.exe"
 PowerShell -command Add-MpPreference -ExclusionProcess "assistant.exe"
-PowerShell -command Add-MpPreference -ExclusionProcess "mbampt.exe"
+PowerShell -command Add-MpPreference -ExclusionProcess "MbamPt.exe"
 PowerShell -command Add-MpPreference -ExclusionProcess "MBAMWsc.exe"
-PowerShell -command Add-MpPreference -ExclusionProcess "mbamservice.exe"
+PowerShell -command Add-MpPreference -ExclusionProcess "MBAMService.exe"
 PowerShell -command Add-MpPreference -ExclusionProcess "mbamtray.exe"
 PowerShell -command Add-MpPreference -ExclusionProcess "malwarebytes_assistant.exe"
 PowerShell -command Add-MpPreference -ExclusionPath 'C:\Program Files\Malwarebytes'
@@ -383,9 +384,9 @@ ECHO.
 PAUSE
 ECHO Exclusion Process "mbam.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
 ECHO Exclusion Process "assistant.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
-ECHO Exclusion Process "mbampt.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
+ECHO Exclusion Process "MbamPt.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
 ECHO Exclusion Process "MBAMWsc.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
-ECHO Exclusion Process "mbamservice.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
+ECHO Exclusion Process "MBAMService.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
 ECHO Exclusion Process "mbamtray.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
 ECHO Exclusion Process "malwarebytes_assistant.exe" >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
 ECHO Exclusion Folder 'C:\Program Files\Malwarebytes' >> "%SYSTEMDRIVE%\MCW_Tools\EXCLUDE-IN-DEFENDER.txt"
